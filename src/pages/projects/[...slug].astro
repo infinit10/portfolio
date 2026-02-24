@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/Container.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry }
+  }));
+}
+
+interface Props {
+  entry: Awaited<ReturnType<typeof getCollection<'projects'>>>[number];
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const { title, description, tech, github, live, cover } = entry.data;
+---
+
+<BaseLayout
+  title={`${title} | Portfolio`}
+  description={description}
+  image={cover}
+  type="article"
+  canonicalURL={Astro.url.href}
+>
+  <article class="py-12 sm:py-16">
+    <Container>
+      <header class="mb-10">
+        <div class="aspect-video w-full max-w-3xl overflow-hidden rounded-xl bg-neutral-100 dark:bg-neutral-700">
+          <img
+            src={cover}
+            alt=""
+            width="800"
+            height="450"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <h1 class="mt-6 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl dark:text-neutral-100">
+          {title}
+        </h1>
+        <p class="mt-3 text-lg text-neutral-600 dark:text-neutral-400">
+          {description}
+        </p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {tech.map((t) => (
+            <li>
+              <span class="rounded-md bg-neutral-100 px-2.5 py-1 text-sm font-medium text-neutral-600 dark:bg-neutral-700 dark:text-neutral-300">
+                {t}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-4">
+          {github && (
+            <a
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-medium text-neutral-700 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500 dark:text-neutral-300 dark:decoration-neutral-500 dark:hover:decoration-neutral-400"
+            >
+              GitHub →
+            </a>
+          )}
+          {live && (
+            <a
+              href={live}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-medium text-neutral-700 underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-500 dark:text-neutral-300 dark:decoration-neutral-500 dark:hover:decoration-neutral-400"
+            >
+              Live site →
+            </a>
+          )}
+        </div>
+      </header>
+      <div class="prose prose-neutral max-w-none prose-headings:font-semibold prose-a:text-neutral-700 prose-img:rounded-lg dark:text-neutral-300">
+        <Content />
+      </div>
+    </Container>
+  </article>
+</BaseLayout>

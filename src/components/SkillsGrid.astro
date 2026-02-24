@@ -1,0 +1,36 @@
+---
+import Container from './Container.astro';
+
+const skills = [
+  'JavaScript / TypeScript',
+  'React',
+  'Astro',
+  'Tailwind CSS',
+  'Node.js',
+  'Git',
+  'REST APIs',
+  'Performance'
+];
+---
+
+<section class="py-16 sm:py-20" id="skills">
+  <Container>
+    <h2 class="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl dark:text-neutral-100">
+      Skills & Tools
+    </h2>
+    <p class="mt-2 text-neutral-600 dark:text-neutral-400">
+      Technologies and tools I work with regularly.
+    </p>
+    <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+      {skills.map((skill) => (
+        <li>
+          <span
+            class="block rounded-lg border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-700 shadow-soft transition-all duration-300 hover:border-neutral-300 hover:shadow-soft-lg dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:border-neutral-500"
+          >
+            {skill}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

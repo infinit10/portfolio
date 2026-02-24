@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+---
+
+<BaseLayout
+  title="About | Portfolio"
+  description="Learn more about my background, skills, and approach to building for the web."
+>
+  <div class="py-12 sm:py-16">
+    <Container>
+      <h1 class="text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl dark:text-neutral-100">
+        About
+      </h1>
+      <div class="mt-8 max-w-2xl space-y-6 text-neutral-600 dark:text-neutral-400">
+        <p>
+          I'm a frontend engineer with a focus on building fast, accessible, and maintainable
+          web experiences. I enjoy working across the stack when needed but am most at home
+          in the UI layer.
+        </p>
+        <p>
+          When I'm not coding, I like to read, explore new tools, and contribute to open source
+          when I can. I believe in shipping often, writing clear documentation, and keeping
+          dependencies minimal.
+        </p>
+        <p>
+          This site is built with Astro and Tailwind, hosted on Cloudflare Pages. You can find
+          the source and more projects in the links below.
+        </p>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a
+          href="/projects"
+          class="inline-flex items-center rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white shadow-soft transition-all duration-300 hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
+        >
+          View projects
+        </a>
+        <a
+          href="mailto:hello@example.com"
+          class="inline-flex items-center rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-sm font-medium text-neutral-700 shadow-sm transition-all duration-300 hover:bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:border-neutral-500 dark:hover:bg-neutral-700"
+        >
+          Get in touch
+        </a>
+      </div>
+    </Container>
+  </div>
+</BaseLayout>

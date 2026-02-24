@@ -1,0 +1,28 @@
+---
+import Container from './Container.astro';
+---
+
+<section class="py-16 sm:py-22 md:py-24">
+  <Container>
+    <h1 class="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl md:text-6xl dark:text-neutral-100">
+      Hi, I'm <span class="text-neutral-600 dark:text-neutral-400">Your Name</span>
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg text-neutral-600 sm:text-xl dark:text-neutral-400">
+      I build things for the web. Frontend engineer focused on performance, accessibility, and clean code.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a
+        href="/projects"
+        class="inline-flex items-center rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white shadow-soft transition-all duration-300 hover:bg-neutral-800 hover:shadow-soft-lg dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
+      >
+        View Projects
+      </a>
+      <a
+        href="/about"
+        class="inline-flex items-center rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-sm font-medium text-neutral-700 shadow-sm transition-all duration-300 hover:border-neutral-400 hover:bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:border-neutral-500 dark:hover:bg-neutral-700"
+      >
+        About Me
+      </a>
+    </div>
+  </Container>
+</section>

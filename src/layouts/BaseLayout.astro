@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import SEO from '../components/SEO.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+}
+
+const { title, description, image, type = 'website' } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function() {
+        var k = 'theme', v = localStorage.getItem(k);
+        var dark = v === 'dark' || (v !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <SEO title={title} description={description} image={image} type={type} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-900 dark:text-neutral-100">
+    <Navbar />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      (function() {
+        var STORAGE_KEY = 'theme';
+        function syncIcons() {
+          var isDark = document.documentElement.classList.contains('dark');
+          var light = document.querySelector('.theme-icon-light');
+          var darkIcon = document.querySelector('.theme-icon-dark');
+          if (light) light.classList.toggle('hidden', isDark);
+          if (darkIcon) darkIcon.classList.toggle('hidden', !isDark);
+        }
+        function setTheme(isDark) {
+          document.documentElement.classList.toggle('dark', isDark);
+          syncIcons();
+          try { localStorage.setItem(STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (_) {}
+        }
+        function init() {
+          syncIcons();
+          var btn = document.getElementById('theme-toggle');
+          if (btn) btn.addEventListener('click', function() {
+            setTheme(!document.documentElement.classList.contains('dark'));
+          });
+        }
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', init);
+        } else {
+          init();
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import HeroSection from '../components/HeroSection.astro';
+import SkillsGrid from '../components/SkillsGrid.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const featuredProjects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => (b.data.pubDate?.valueOf() ?? 0) - (a.data.pubDate?.valueOf() ?? 0))
+  .slice(0, 3);
+---
+
+<BaseLayout title="Home | Portfolio" description="Personal portfolio and project showcase.">
+  <HeroSection />
+  <section class="py-16 sm:py-20" id="about">
+    <Container>
+      <h2 class="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl dark:text-neutral-100">
+        About
+      </h2>
+      <p class="mt-4 max-w-2xl text-neutral-600 dark:text-neutral-400">
+        I'm a frontend engineer who cares about performance, accessibility, and maintainable code.
+        I enjoy building static sites, SPAs, and everything in between.
+      </p>
+      <a
+        href="/about"
+        class="mt-4 inline-block text-sm font-medium text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-500 dark:text-neutral-100 dark:decoration-neutral-600 dark:hover:decoration-neutral-400"
+      >
+        Read more about me →
+      </a>
+    </Container>
+  </section>
+  <SkillsGrid />
+  <section class="py-16 sm:py-20" id="projects">
+    <Container>
+      <h2 class="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl dark:text-neutral-100">
+        Featured Projects
+      </h2>
+      <p class="mt-2 text-neutral-600 dark:text-neutral-400">
+        A selection of recent work.
+      </p>
+      <ul class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {featuredProjects.map((entry) => (
+          <li>
+            <ProjectCard entry={entry} />
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10 text-center">
+        <a
+          href="/projects"
+          class="inline-flex items-center rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-sm font-medium text-neutral-700 shadow-sm transition-all duration-300 hover:border-neutral-400 hover:bg-neutral-50 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:border-neutral-500 dark:hover:bg-neutral-700"
+        >
+          View all projects
+        </a>
+      </div>
+    </Container>
+  </section>
+  <section class="py-16 sm:py-20 border-t border-neutral-200 bg-neutral-100/50 dark:border-neutral-800 dark:bg-neutral-800/50" id="contact">
+    <Container>
+      <h2 class="text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl dark:text-neutral-100">
+        Get in touch
+      </h2>
+      <p class="mt-4 max-w-xl text-neutral-600 dark:text-neutral-400">
+        Have a project in mind or want to say hi? Reach out via email or connect on LinkedIn.
+      </p>
+      <a
+        href="mailto:hello@example.com"
+        class="mt-6 inline-flex items-center rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white shadow-soft transition-all duration-300 hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
+      >
+        Contact me
+      </a>
+    </Container>
+  </section>
+</BaseLayout>
